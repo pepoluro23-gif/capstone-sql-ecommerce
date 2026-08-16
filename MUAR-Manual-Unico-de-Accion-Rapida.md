@@ -1073,4 +1073,305 @@ Reglas de uso:
 
 ---
 
+# CURSOS ESPECIALIZADOS: CÁLCULO Y DIAGNÓSTICO AVANZADO
+
+Todo lo anterior en este manual resuelve el 90% de los llamados con diagnóstico por descartación, mano firme y la herramienta correcta: un cajón flojo se arregla con un tornillo o un tarugo, un caño que gotea se resuelve con un cuerito nuevo. Son fallas mecánicas simples, visibles, con una sola causa probable.
+
+Pero hay un puñado de tareas que **no se resuelven a ojo** porque involucran un cálculo real detrás: dimensionar un tablero nuevo, agregar una línea dedicada para un aire acondicionado, calcular la cañería de gas para un calefactor que se instala por primera vez, o diagnosticar una heladera que no enfría — donde el problema no está a la vista, sino dentro de un circuito sellado. Ahí no alcanza con el "ojo de águila": hace falta el número correcto.
+
+Estos cuatro cursos son el nivel siguiente del oficio. Tienen menos "hacé esto" y más "entendé esto, después hacé esto" — con las fórmulas, las tablas y un caso resuelto con números reales en cada uno, para que el cálculo deje de ser una caja negra. Son también los únicos puntos del manual donde la respuesta correcta a veces es **no lo hagas vos**: electricidad de tablero, gas e instalaciones de refrigeración con carga de gas son trabajos que, más allá de que entiendas el cálculo, en la Argentina requieren electricista/gasista/frigorista matriculado para la ejecución o habilitación final. Saber calcular te permite presupuestar bien, detectar un trabajo mal hecho y hablar de igual a igual con el matriculado — no reemplaza su firma.
+
+## Curso 1: Cálculo y Dimensionamiento Eléctrico — Tableros y Circuitos Nuevos
+
+**El Desafío:**
+Agregar una línea para un aire acondicionado, un termotanque eléctrico o un horno no es "llevar un cable hasta el enchufe". Si el cable queda subdimensionado se recalienta; si la térmica queda mal elegida, salta todo el tiempo o no protege nada; si el tablero ya está al límite de su capacidad contratada, el problema aparece meses después como una térmica general que salta con la casa llena. Diagnosticar esto a ojo es donde más se ve la diferencia entre un electricista de oficio y alguien que "sabe conectar cables".
+
+**Fundamento Funcional:**
+Tres relaciones alcanzan para el 95% de los cálculos de campo:
+
+- **Ley de Ohm:** V = I × R (tensión = corriente × resistencia).
+- **Potencia eléctrica monofásica:** P = V × I × cos φ, donde cos φ es el factor de potencia. Para resistencias puras (termotanque eléctrico, estufa eléctrica) cos φ ≈ 1. Para motores y compresores (aire acondicionado, heladera, bomba) cos φ ≈ 0.8–0.9, porque parte de la corriente se usa para magnetizar el motor y no se convierte en trabajo útil — por eso un motor consume más corriente de la que parece "a simple cuenta".
+- **Corriente estimada de un equipo:** I (A) = P (W) / (V × cos φ). Siempre que puedas, usá el amperaje de la chapa del equipo en vez de estimarlo — es el dato real, no una aproximación.
+
+**Fórmulas y Datos de Referencia:**
+
+| Dato | Valor de referencia |
+| :--- | :--- |
+| Tensión monofásica domiciliaria | 220 V |
+| cos φ — resistencia pura (termotanque, estufa) | ≈ 1 |
+| cos φ — motor/compresor (A/C, heladera, bomba) | ≈ 0.85–0.9 |
+| Resistividad del cobre (ρ) | ≈ 0.0178 Ω·mm²/m |
+| Caída de tensión máxima admisible (circuito derivado) | ≤ 3% de la tensión nominal |
+| Factor de simultaneidad — uso residencial | 0.7–0.8 |
+
+**Fórmula de caída de tensión en un circuito monofásico** (para verificar que el cable no solo aguanta el amperaje, sino que no "pierde" tensión en el trayecto):
+
+```
+ΔV (V) = (2 × ρ × L × I) / S
+ΔV % = (ΔV / V) × 100
+```
+Donde L es la distancia en metros desde el tablero hasta el artefacto (un solo tramo — el 2 ya contempla ida y vuelta) y S es la sección del cable en mm².
+
+**Método de Cálculo Paso a Paso:**
+1. Conseguí la potencia (W) o el amperaje (A) de chapa del equipo nuevo. Si solo tenés frigorías o BTU (aires acondicionados), convertí a W eléctricos con el dato de consumo de la chapa — nunca uses la capacidad frigorífica como si fuera el consumo eléctrico, son magnitudes distintas.
+2. Calculá la corriente (I = P / (V × cos φ)) si no tenés el amperaje de chapa.
+3. Elegí la sección de cable según la tabla de amperaje (Anexo 3) para esa corriente.
+4. Medí la distancia real del tablero al punto y verificá la caída de tensión con la fórmula. Si supera el 3%, subí la sección al escalón comercial siguiente y recalculá.
+5. Elegí la llave térmica: curva C (para motores/compresores, tolera el pico de arranque) o curva B (para cargas resistivas), con un amperaje comercial igual o inmediatamente superior al calculado — nunca inferior.
+6. Sumá esta nueva carga a todo lo que ya consume el tablero, aplicá el factor de simultaneidad, y confirmá que la térmica general y la potencia contratada con la distribuidora todavía alcanzan.
+
+**Caso Resuelto:**
+Instalás un aire acondicionado split de 3000 W eléctricos (cos φ = 0.9), a 15 metros del tablero.
+
+1. I = 3000 / (220 × 0.9) = 3000 / 198 ≈ **15.15 A**
+2. Por tabla de amperaje, 2.5 mm² soporta hasta 20 A → primer candidato.
+3. Verificación de caída de tensión: ΔV = (2 × 0.0178 × 15 × 15.15) / 2.5 ≈ **3.24 V** → ΔV% = 3.24 / 220 × 100 ≈ **1.47%**. Está muy por debajo del 3% admisible: el cable de 2.5 mm² alcanza sin necesidad de subir de sección.
+4. Térmica: curva C de 16 A o 20 A (según amperaje comercial disponible), nunca curva B — el compresor tiene un pico de arranque que una térmica de motores tolera y una térmica de curva B dispararía innecesariamente.
+5. Si el tablero ya tenía 6800 W de otras cargas, la carga total pasa a 6800 + 3000 = 9800 W. Con factor de simultaneidad 0.75: 9800 × 0.75 = 7350 W → I total ≈ 7350 / 198 ≈ 37.1 A. La térmica general debe ser de 40 A como mínimo, y hay que confirmar que la potencia contratada de la vivienda lo permite.
+
+**Diagnóstico Especializado:**
+*Señales de un tablero mal dimensionado:*
+
+- La térmica general salta solo cuando hay varios consumos grandes simultáneos (A/C + termotanque + horno): carga total mal calculada o factor de simultaneidad optimista.
+- Un cable llega tibio/caliente al tacto en uso normal: sección insuficiente para la corriente real, aunque la térmica no haya saltado todavía.
+- El disyuntor diferencial salta solo con un artefacto específico conectado: fuga a tierra en ese equipo, no un problema de dimensionamiento — no confundir un síntoma con el otro.
+
+**Set de Herramientas del Curso:**
+
+| Herramienta | Tipo | Por qué la necesitas |
+| :--- | :--- | :--- |
+| Calculadora (o app de cálculo eléctrico) | **Elemental** | Aplicar las fórmulas de corriente y caída de tensión en el momento, en el lugar de trabajo. |
+| Pinza amperimétrica | **Élite (Alto Valor)** | Mide la corriente real que consume un circuito ya instalado, para comparar contra el cálculo teórico y confirmar que el dimensionamiento fue correcto. |
+| Cinta métrica larga (8-10 m) | **Elemental** | Medir con precisión la distancia real del recorrido del cable, dato indispensable para la fórmula de caída de tensión. |
+| Medidor de resistencia de tierra | **Élite (Alto Valor)** | Verifica que la jabalina/puesta a tierra del tablero tiene un valor de resistencia adecuado antes de agregar cargas nuevas que dependen de esa protección. |
+
+**Errores Comunes y Cuándo Derivar a un Matriculado:**
+- Elegir la sección de cable solo por el amperaje de la térmica, sin verificar la caída de tensión en tramos largos (más de 10-12 metros).
+- Usar térmica curva B en un circuito de motor/compresor — dispara en cada arranque y hace pensar que "el equipo tiene un problema" cuando el problema es la elección de la térmica.
+- Ampliar la carga total de un tablero sin recalcular la térmica general ni confirmar la potencia contratada.
+- **Derivá siempre a un electricista matriculado cuando:** hay que emitir un certificado de instalación eléctrica exigido por la administración o el seguro, la vivienda tiene instalación sin puesta a tierra, o el tablero requiere ampliación de la acometida general.
+
+**Cierre del Curso:**
+- **Verificar:** corriente real medida con pinza amperimétrica contra el valor calculado, y caída de tensión dentro del margen.
+- **Limpiar:** documentar el cálculo (potencia, sección, térmica elegida) junto con las fotos del trabajo — es lo que te respalda si en seis meses hay una consulta.
+- **Reportar:** "Se dimensionó y ejecutó circuito nuevo para [equipo] en [zona]. Corriente calculada: [X] A. Sección: [X] mm². Térmica: [curva/amperaje]. Carga total del tablero verificada: [X]% de la capacidad contratada."
+
+## Curso 2: Cálculo de Instalaciones de Gas — Dimensionar para un Calefactor o Termotanque Nuevo
+
+**El Desafío:**
+Cambiar un calefactor por uno de mayor potencia, o instalar un termotanque donde antes no había, no es enroscar una cañería del diámetro que "parece que entra". Si la cañería queda subdimensionada, el artefacto no recibe el caudal de gas que necesita para funcionar a máxima potencia (llama débil, mala combustión, más generación de monóxido). Si la ventilación del ambiente no se recalcula para la nueva potencia, el riesgo deja de ser una cuestión de rendimiento y pasa a ser una cuestión de seguridad.
+
+**Fundamento Funcional:**
+Todo artefacto a gas tiene una potencia nominal expresada en kcal/h (o BTU/h). Esa potencia determina cuánto gas necesita consumir por hora para funcionar a pleno. El gas natural de red y el gas envasado (GLP, garrafa) tienen un poder calorífico distinto, así que el mismo artefacto consume distinto caudal según la fuente:
+
+**Fórmulas y Datos de Referencia:**
+
+| Dato | Valor de referencia |
+| :--- | :--- |
+| Poder calorífico gas natural (red) | ≈ 9.300 kcal/m³ |
+| Poder calorífico GLP (gas envasado, garrafa) | ≈ 11.900 kcal/kg |
+| Conversión BTU/h a kcal/h | 1.000 BTU/h ≈ 252 kcal/h |
+| Diámetro orientativo de cañería — hasta 2 m³/h, tramo corto | 1/2" (13 mm) |
+| Diámetro orientativo de cañería — hasta 4 m³/h, tramo corto | 3/4" (19 mm) |
+| Diámetro orientativo de cañería — hasta 8 m³/h, tramo corto | 1" (25 mm) |
+
+*Consumo de gas del artefacto:*
+
+```
+Consumo (m³/h) = Potencia del artefacto (kcal/h) / Poder calorífico del gas (kcal/m³)
+```
+
+**Método de Cálculo Paso a Paso:**
+1. Anotá la potencia nominal del artefacto nuevo (viene en la chapa característica, en kcal/h o BTU/h — convertí a kcal/h si hace falta).
+2. Calculá el consumo en m³/h dividiendo la potencia por el poder calorífico del gas disponible en la propiedad (red o envasado).
+3. Con ese caudal y la longitud del tramo desde el medidor/regulador hasta el artefacto, definí un diámetro orientativo con la tabla — para tramos largos o con muchas curvas, el diámetro final lo determina el cálculo formal con tablas de longitud equivalente por accesorio, que hace el gasista matriculado.
+4. Confirmá que la ventilación del ambiente (rejillas superior e inferior, alta y baja) es suficiente para la nueva potencia — un artefacto más potente casi siempre necesita más superficie de rejilla que el que reemplaza.
+5. Verificá el tiraje (para artefactos de tiro natural) o la salida al exterior (para artefactos de cámara estanca/balanceada).
+
+**Caso Resuelto:**
+Vas a instalar un termotanque nuevo de 14.000 kcal/h, en una propiedad con gas natural de red, a un tramo corto del medidor (menos de 10 metros, sin muchas curvas).
+
+1. Consumo = 14.000 / 9.300 ≈ **1,5 m³/h**.
+2. Con ese caudal en un tramo corto, el diámetro orientativo de la tabla es **1/2" (13 mm)** — pero si el tramo es largo o tiene varias curvas y derivaciones, hay que pasar a 3/4" aunque el caudal por sí solo no lo exija, porque cada accesorio agrega una "longitud equivalente" que aumenta la pérdida de carga.
+3. Si el mismo artefacto funcionara a gas envasado (GLP): Consumo = 14.000 / 11.900 ≈ **1,18 kg/h** — el cálculo de gas envasado se hace por peso, no por volumen, así que la comparación directa de diámetros de cañería no aplica de la misma manera y requiere la tabla específica para GLP.
+
+**Diagnóstico Especializado:**
+*Señales de una instalación de gas subdimensionada:*
+
+- La llama del artefacto es amarilla o inestable en vez de azul y firme: puede ser falta de caudal (cañería chica) o falta de aire de combustión (ventilación insuficiente) — no asumas cuál es sin revisar ambas.
+- El artefacto pierde potencia cuando se usa al mismo tiempo que otro artefacto a gas de la misma instalación: síntoma clásico de cañería de alimentación general subdimensionada para la suma de consumos.
+- Hollín visible alrededor del artefacto o en la salida de tiraje: combustión incompleta, señal de alarma que requiere revisión inmediata, no una tarea para resolver "después".
+
+**Set de Herramientas del Curso:**
+
+| Herramienta | Tipo | Por qué la necesitas |
+| :--- | :--- | :--- |
+| Calculadora (o app de cálculo de gas) | **Elemental** | Convertir potencia del artefacto a consumo de gas antes de cualquier decisión de diámetro. |
+| Detector de gas portátil | **Élite (Alto Valor)** | Confirma ausencia de fugas antes y después de intervenir la instalación, con certeza objetiva. |
+| Manómetro de baja presión para gas | **Élite (Alto Valor)** | Mide la presión real disponible en el punto de consumo, el dato que confirma si el dimensionamiento calculado se cumple en la práctica. |
+| Cinta métrica larga | **Elemental** | Medir la longitud real del tramo de cañería, dato base del cálculo de diámetro. |
+
+**Errores Comunes y Cuándo Derivar a un Matriculado:**
+- Calcular el diámetro solo por el caudal del artefacto nuevo, ignorando que ya hay otros artefactos consumiendo de la misma cañería general.
+- Aumentar la potencia de un artefacto (por ejemplo cambiar un calefactor viejo por uno más grande) sin recalcular la ventilación del ambiente.
+- Usar la tabla de GLP para un cálculo de gas natural o viceversa — el poder calorífico es distinto y el error se traslada directo al diámetro elegido.
+- **Este cálculo es orientativo para presupuestar y detectar problemas — en la Argentina, toda instalación, modificación o habilitación de gas debe ser ejecutada y certificada por un gasista matriculado con las tablas vigentes (normativa ENARGAS/NAG). No conectes ni habilites un artefacto a gas nuevo por tu cuenta.**
+
+**Cierre del Curso:**
+- **Verificar:** prueba de hermeticidad de cualquier conexión que se haya tocado (agua jabonosa, nunca fuego) antes de dar el trabajo por terminado.
+- **Limpiar:** restos de teflón, sellador o herramientas en la zona del artefacto.
+- **Reportar:** "Se relevó instalación de gas para [artefacto nuevo/reemplazo]. Consumo calculado: [X] m³/h. Diámetro de cañería existente: [X]. [Apto sin observaciones / requiere revisión de gasista matriculado antes de habilitar]."
+
+## Curso 3: Cálculo Hidráulico — Cañerías, Presión y Tanques de Reserva
+
+**El Desafío:**
+Agregar un baño, una canilla o cambiar la alimentación de un termotanque nuevo exige saber si la cañería existente puede entregar el caudal que se le va a pedir. Una cañería subdimensionada no rompe nada visiblemente — simplemente da poca presión, y ese reclamo ("tengo poca presión de agua") es de los más difíciles de diagnosticar a ciegas si no se piensa en términos de caudal y diámetro.
+
+**Fundamento Funcional:**
+Cada artefacto sanitario demanda un caudal probable de uso, no su caudal máximo teórico (porque no todos los artefactos de una vivienda se usan a pleno al mismo tiempo). El método de campo más simple es asignar a cada artefacto una "unidad de gasto" (UG) de referencia y sumar las de los artefactos que razonablemente pueden usarse en simultáneo, para dimensionar la cañería que los alimenta en común.
+
+**Fórmulas y Datos de Referencia:**
+
+| Artefacto | Unidades de gasto (UG) orientativas | Diámetro mínimo de alimentación |
+| :--- | :--- | :--- |
+| Lavatorio | 1 UG | 1/2" (13 mm) |
+| Inodoro con mochila | 3 UG | 1/2" (13 mm) |
+| Ducha | 2 UG | 1/2" a 3/4" según distancia |
+| Pileta de cocina | 2 UG | 1/2" (13 mm) |
+| Lavarropas | 2 UG | 1/2" (13 mm) |
+| Cañería montante/general (varias bocas) | Suma de UG de los artefactos | 3/4" a 1" según total |
+
+*Cálculo de tanque de reserva:*
+
+```
+Capacidad del tanque (L) = Consumo diario por persona (L) × Cantidad de ocupantes × Factor de reserva
+```
+Consumo diario de referencia: **≈ 200 litros por persona por día** (valor habitual de cálculo residencial en Argentina). Factor de reserva típico: 1 día completo (factor 1), hasta 1,5 si se busca margen extra ante cortes de suministro.
+
+**Método de Cálculo Paso a Paso:**
+1. Contá los artefactos que se alimentan del mismo tramo de cañería y sumá sus unidades de gasto.
+2. Con esa suma, elegí el diámetro mínimo de la cañería general (montante) según la tabla — nunca dimensiones la cañería general por el artefacto individual más chico.
+3. Para el tanque de reserva: multiplicá el consumo diario de referencia por la cantidad de ocupantes y el factor de reserva elegido, y redondeá al tamaño comercial inmediatamente superior.
+4. Confirmá la presión disponible en el punto más alto/lejano (Anexo 3): si está por debajo de 1 kg/cm², vas a necesitar bomba presurizadora aunque el diámetro de cañería esté bien calculado — son dos problemas distintos que se confunden fácil.
+
+**Caso Resuelto:**
+Vivienda de 4 personas, con un baño (lavatorio + inodoro + ducha) que puede usarse en simultáneo con la pileta de cocina.
+
+1. UG: lavatorio 1 + inodoro 3 + ducha 2 + pileta de cocina 2 = **8 UG** en el tramo común.
+2. Con 8 UG, la cañería montante que alimenta ese tramo debe ser de **3/4"** como mínimo — un 1/2" quedaría insuficiente para el uso simultáneo, aunque cada artefacto individual esté bien alimentado por su propia derivación de 1/2".
+3. Tanque de reserva: 200 L × 4 personas × 1 (factor de reserva de 1 día) = **800 litros** → se redondea al tamaño comercial más cercano por encima, típicamente **1.000 litros**.
+
+**Diagnóstico Especializado:**
+*Señales de un dimensionamiento hidráulico insuficiente:*
+
+- La presión baja notoriamente solo cuando se usan dos artefactos a la vez (por ejemplo, se corta el agua caliente de la ducha al tirar la cadena): cañería montante subdimensionada para el uso simultáneo, no una falla puntual de un artefacto.
+- Presión buena en planta baja y mala en el piso más alto: puede ser altura geométrica (falta de presión de bombeo) o pérdida de carga por diámetro insuficiente en el tramo — confirmalo midiendo presión en un punto intermedio antes de decidir cuál es.
+- El tanque se vacía todos los días y no llega a reponerse: capacidad de tanque subdimensionada para la cantidad real de ocupantes, o válvula flotante que no abre a caudal pleno.
+
+**Set de Herramientas del Curso:**
+
+| Herramienta | Tipo | Por qué la necesitas |
+| :--- | :--- | :--- |
+| Calculadora (o app de cálculo hidráulico) | **Elemental** | Sumar unidades de gasto y calcular capacidad de tanque en el momento. |
+| Manómetro para agua (rosca a canilla) | **Élite (Alto Valor)** | Mide la presión real en el punto de consumo, el dato objetivo que separa un problema de diámetro de uno de presión de bombeo. |
+| Caudalímetro portátil | **Élite (Alto Valor)** | Mide el caudal real entregado en litros por minuto, para confirmar en el lugar si la cañería está entregando lo que el cálculo predijo. |
+| Cinta métrica | **Elemental** | Medir tramos y alturas para estimar pérdida de carga por longitud. |
+
+**Errores Comunes y Cuándo Derivar a un Matriculado:**
+- Dimensionar la cañería montante por el artefacto individual más exigente en vez de por la suma de unidades de gasto del tramo compartido.
+- Confundir un problema de presión de bombeo (falta de equipo presurizador) con un problema de diámetro de cañería — llevan a soluciones completamente distintas.
+- Calcular el tanque de reserva sin considerar picos de consumo (por ejemplo, varias unidades de un edificio con el mismo horario de uso).
+- **Derivá a un instalador sanitario matriculado o a un ingeniero cuando:** se trata de dimensionar la alimentación general de un edificio de varias unidades, o cuando hay que calcular una bomba presurizadora colectiva.
+
+**Cierre del Curso:**
+- **Verificar:** presión y caudal reales en el punto más alejado después de la intervención, no solo en el punto de conexión.
+- **Limpiar:** la zona de trabajo y cualquier resto de agua derramada durante las mediciones.
+- **Reportar:** "Se relevó y dimensionó [tramo/tanque] en [zona]. Unidades de gasto del tramo: [X]. Diámetro recomendado: [X]. Presión medida: [X] kg/cm²."
+
+## Curso 4: Refrigeración Doméstica y Comercial — Heladeras, Freezers y Exhibidoras
+
+**El Desafío:**
+Acá está la diferencia más clara de todo el manual entre una falla mecánica y una falla de sistema: un cajón flojo se arregla con un tornillo, a la vista, sin instrumental. Una heladera que no enfría tiene el problema **dentro de un circuito sellado** — compresor, gas refrigerante, capilar, evaporador — que no se ve ni se toca directamente. Diagnosticarla mal significa cambiar piezas al voleo, o peor, abrir un circuito sellado sin la herramienta y la habilitación para volver a cerrarlo correctamente.
+
+**Fundamento Funcional:**
+*El circuito frigorífico en cinco pasos, sin la física de por medio:*
+
+1. **Compresor:** aspira el gas refrigerante y lo comprime — al comprimirlo, se calienta.
+2. **Condensador** (la rejilla o serpentina trasera/lateral): el gas caliente cede su calor al ambiente y pasa de gas a líquido.
+3. **Filtro secador:** retiene humedad e impurezas antes de que el líquido siga circuito — un filtro saturado tapa el circuito de a poco.
+4. **Capilar** (tubo fino) o válvula de expansión: reduce bruscamente la presión del líquido antes de entrar al evaporador.
+5. **Evaporador** (dentro del gabinete o freezer): el líquido a baja presión se evapora ahí mismo, y para evaporarse absorbe calor del interior — eso es, literalmente, el frío que sentís. El gas vuelve al compresor y el ciclo se repite.
+
+Todo lo que "no enfría" es una interrupción en algún punto de este circuito, o una falla en lo que lo hace arrancar (parte eléctrica) o lo que le dice cuánto enfriar (termostato).
+
+**Fórmulas y Datos de Referencia:**
+
+| Componente | Función | Se verifica con |
+| :--- | :--- | :--- |
+| Relé de arranque | Da el impulso inicial al compresor | Continuidad y prueba de encendido |
+| Protector térmico | Corta el motor si se recalienta | Continuidad en frío |
+| Compresor (bornes C-A-M) | Comprime el gas | Resistencia entre bornes y aislación a masa |
+| Termostato | Corta/habilita el compresor según temperatura | Continuidad al girarlo a distintas posiciones |
+| Resistencia de deshielo (no-frost) | Derrite la escarcha del evaporador en ciclos | Continuidad y calentamiento al activarse |
+
+**Diagnóstico Especializado:**
+*Árbol de síntomas:*
+
+*No enfría nada y el motor no arranca (silencio total):*
+
+1. Verificá alimentación: enchufe, térmica del circuito, tensión con tester en el tomacorriente.
+2. Verificá continuidad del protector térmico y del relé de arranque.
+3. Verificá continuidad del termostato en distintas posiciones (girarlo al máximo y probar).
+
+*No enfría nada pero el motor zumba, intenta arrancar y corta (patrón repetitivo):*
+
+1. Síntoma clásico de relé de arranque o protector térmico defectuoso — reemplazo simple, es la primera sospecha.
+2. Si el problema persiste con el relé y el protector nuevos: medí resistencia entre los tres bornes del compresor (C-A-M) y aislación a masa (carcasa). Continuidad a masa o resistencia fuera de rango normal = compresor dañado. **Esto no se repara en campo: es reemplazo de compresor por un técnico frigorista, con recuperación y recarga de gas certificada.**
+
+*Enfría, pero poco o muy lento:*
+
+1. Rejilla/serpentina del condensador cubierta de polvo — limpiar es lo primero, resuelve un porcentaje alto de estos casos.
+2. Burlete de la puerta sin sello: probá con una hoja de papel — si se desliza fácil con la puerta cerrada sobre ella, el burlete está vencido y hay que reemplazarlo.
+3. Espacio de ventilación insuficiente detrás o al costado del gabinete (mínimo 5-10 cm) — el condensador no puede ceder calor y el compresor trabaja de más sin lograr el resultado.
+4. Escarcha irregular en el evaporador o manchas de aceite en las líneas de cobre: señal de fuga lenta de gas — **diagnóstico correcto, pero la detección con equipo específico y la recarga son tarea de técnico frigorista matriculado**, igual que en un aire acondicionado.
+
+*Hace hielo en exceso o se forma escarcha rápido (modelos no-frost):*
+
+1. Resistencia de deshielo quemada — no completa el ciclo de deshielo automático.
+2. Timer o placa electrónica de deshielo fallada (en modelos con control electrónico).
+3. Sensor bimetal de deshielo fuera de rango.
+
+*Pierde agua por debajo del gabinete:*
+
+1. Manguera o canaleta de desagüe del deshielo obstruida — mismo principio que el destape de condensado de un aire acondicionado.
+2. Bandeja de evaporación de agua (sobre el compresor) fuera de posición, rota, o directamente faltante.
+
+*Vibración o ruido nuevo:*
+
+1. Nivelación de las patas — un desnivel genera vibración contra la pared o el mueble adyacente, se corrige en minutos.
+2. Ventilador del evaporador (en no-frost) con obstrucción de hielo o rodamiento gastado.
+3. Amortiguadores de goma del compresor gastados o resecos.
+
+**Set de Herramientas del Curso:**
+
+| Herramienta | Tipo | Por qué la necesitas |
+| :--- | :--- | :--- |
+| Multímetro digital | **Elemental** | Verifica continuidad de termostato, relé, protector térmico y resistencia de deshielo — el 80% del diagnóstico eléctrico se resuelve con esto. |
+| Termómetro digital de sonda | **Élite (Alto Valor)** | Mide la temperatura real interior contra la seteada, dato objetivo que confirma si "enfría poco" es percepción o hecho medible. |
+| Pinza amperimétrica | **Élite (Alto Valor)** | Mide el consumo real del compresor en arranque y en régimen; un consumo muy por encima de la chapa es indicio de compresor forzado o gas de más. |
+| Solución jabonosa para detección de fugas | **Elemental** | Método simple y confiable para localizar una fuga visible en una unión o soldadura de las líneas de cobre. |
+
+**Errores Comunes y Cuándo Derivar a un Matriculado:**
+- Forzar el termostato al mínimo pensando que "enfría más rápido" — el compresor ya trabaja a su capacidad máxima disponible, forzarlo no cambia nada y puede acortar su vida útil.
+- No dejar espacio de ventilación detrás del gabinete, causa silenciosa de la mitad de los reclamos de "enfría poco".
+- Confundir un compresor con protector térmico disparado (se soluciona solo, con tiempo) con un compresor realmente dañado (no se soluciona solo, nunca) — la prueba de continuidad a masa es la que distingue uno del otro.
+- **Derivá siempre a un técnico frigorista matriculado cuando:** el diagnóstico apunta a fuga de gas, reemplazo de compresor, o cualquier intervención que implique abrir el circuito sellado. La manipulación de gases refrigerantes fluorados requiere certificación ambiental — no es una cuestión de habilidad manual, es una cuestión normativa y ambiental.
+
+**Cierre del Curso:**
+- **Verificar:** temperatura real interior con termómetro de sonda después de al menos 2-3 horas de funcionamiento continuo, no apenas terminada la intervención.
+- **Limpiar:** polvo del condensador retirado y agua de deshielo derramada durante el diagnóstico.
+- **Reportar:** "Se diagnosticó [heladera/freezer/exhibidora] en [zona]. Síntoma: [detalle]. Causa identificada: [detalle]. [Resuelto en el momento / requiere técnico frigorista matriculado para reemplazo de compresor o recarga de gas]."
+
+---
+
 *Fin del Manual Único de Acción Rápida (M.U.A.R.)*
